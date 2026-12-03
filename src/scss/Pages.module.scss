@@ -1,0 +1,219 @@
+@import './variables';
+
+// ─── Login ────────────────────────────────────────────────────
+.login {
+  min-height: 100vh;
+  @include flex-center;
+  background: linear-gradient(135deg, #0057FF15 0%, #FF6B3510 100%);
+  padding: 24px;
+
+  &__card {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 87, 255, 0.12);
+
+    @include responsive(sm) { padding: 24px; }
+  }
+
+  &__logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 8px;
+    span { color: $primary; }
+  }
+
+  &__subtitle {
+    text-align: center;
+    opacity: 0.6;
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  &__tabs {
+    display: flex;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 2px solid rgba(0, 87, 255, 0.15);
+  }
+
+  &__tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s;
+
+    &--active { background: $primary; color: #fff; }
+  }
+
+  &__hint {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  &__link {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: $primary;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+// ─── Dashboard ───────────────────────────────────────────────
+.dashboard {
+  width: 100%;
+  min-width: 0;
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+
+    @include responsive(sm) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  }
+
+  &__stat-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 140px;
+    padding: 22px;
+    border-radius: 16px !important;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      opacity: 0.08;
+      background: currentColor;
+    }
+  }
+
+  &__stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: 'Syne', sans-serif;
+  }
+
+  &__stat-label {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  &__charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+
+    @include responsive(md) { grid-template-columns: 1fr; }
+  }
+
+  &__panels {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+    align-items: stretch;
+    gap: 20px;
+
+    @include responsive(md) { grid-template-columns: 1fr; }
+  }
+
+  &__chart-card {
+    min-width: 0;
+    min-height: 330px;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: $shadow;
+    overflow: hidden;
+  }
+
+  &__panel {
+    width: 100%;
+    min-width: 0;
+    border-radius: 16px !important;
+    box-shadow: $shadow !important;
+  }
+
+  &__chart-title {
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+}
+
+// ─── Jobs ─────────────────────────────────────────────────────
+.jobs {
+  &__toolbar {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    @include responsive(sm) { flex-direction: column; align-items: stretch; }
+  }
+
+  &__filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    @include responsive(sm) { flex-direction: column; }
+  }
+}
+
+// ─── Form ─────────────────────────────────────────────────────
+.form {
+  &__upload-zone {
+    border: 2px dashed rgba(0, 87, 255, 0.3);
+    border-radius: $radius;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover, &--active {
+      border-color: $primary;
+      background: rgba(0, 87, 255, 0.04);
+    }
+  }
+
+  &__preview {
+    @include flex-center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: $radius-sm;
+    background: rgba(0, 87, 255, 0.05);
+    margin-top: 12px;
+  }
+
+  &__error {
+    color: $danger;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
