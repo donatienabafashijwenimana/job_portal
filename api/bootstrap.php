@@ -49,7 +49,7 @@ function config(): array
         'db_port' => env_value('JOB_PORTAL_DB_PORT', '3306'),
         'db_name' => env_value('JOB_PORTAL_DB_NAME', 'job_portal'),
         'db_user' => env_value('JOB_PORTAL_DB_USER', 'root'),
-        'db_password' => env_value('JOB_PORTAL_DB_PASSWORD', ''),
+        'db_password' => env_value('JOB_PORTAL_DB_PASSWORD', '1234'),
         'app_origin' => env_value('JOB_PORTAL_APP_ORIGIN', 'http://127.0.0.1:3000'),
         'smtp_host' => env_value('JOB_PORTAL_SMTP_HOST', 'smtp.gmail.com'),
         'smtp_port' => (int) env_value('JOB_PORTAL_SMTP_PORT', '587'),

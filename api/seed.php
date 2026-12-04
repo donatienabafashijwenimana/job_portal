@@ -102,6 +102,6 @@ try {
 }
 
 echo "Job Portal database ready.\n";
-echo "Applicant: applicant@demo.com / pass123\n";
+echo "Applicant:  / pass123\n";
 echo "Employer: employer@demo.com / pass123\n";
-echo "Admin: admin@jobportal.test / Admin123!\n";
+echo "Admin: admin@jobportal.test / admin@jobportal.test!\n";
